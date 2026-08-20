@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect EPUB structure, metadata, chapters, navigation, and missing assets locally in your browser.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <title>LingoBound EPUB Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="epub-checker.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="https://lingobound.com" aria-label="LingoBound home">
+      <span class="brand-mark" aria-hidden="true">LB</span>
+      <span>LingoBound</span>
+    </a>
+    <a class="text-link" href="https://lingobound.com/tools/epub-checker">Hosted checker ↗</a>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Open-source browser tool / 001</p>
+      <h1 id="page-title">Look inside an EPUB<br>before you translate it.</h1>
+      <p class="lede">Check package structure, reading order, navigation, metadata, chapters, and missing assets. Your book stays on your device.</p>
+      <div class="privacy-note">
+        <span class="pulse" aria-hidden="true"></span>
+        <strong>Local inspection</strong>
+        <span>No file upload. No account.</span>
+      </div>
+    </section>
+
+    <section class="workbench" aria-labelledby="workbench-title">
+      <div class="rail" aria-hidden="true">
+        <span>EPUB / PACKAGE</span>
+        <b>01</b>
+      </div>
+      <div class="sheet">
+        <div class="sheet-header">
+          <div>
+            <p class="kicker">New inspection</p>
+            <h2 id="workbench-title">EPUB package report</h2>
+          </div>
+          <span class="limit">Up to 100 MB</span>
+        </div>
+
+        <label class="drop-zone" id="checkerDrop" for="epubFile">
+          <input id="epubFile" type="file" accept=".epub,application/epub+zip">
+          <span class="book-icon" aria-hidden="true">⌑</span>
+          <strong>Drop an EPUB here</strong>
+          <span>or choose one from your computer</span>
+          <span class="choose-button">Choose EPUB</span>
+          <small>The file is opened only by this browser tab.</small>
+        </label>
+
+        <section class="results" id="checkerResults" hidden aria-live="polite">
+          <div class="result-heading">
+            <div>
+              <p class="kicker">Inspection result</p>
+              <h3 id="checkerStatus">Checking the package…</h3>
+            </div>
+            <button type="button" id="checkAnother">Check another</button>
+          </div>
+          <dl class="facts" id="checkerFacts"></dl>
+          <ol class="check-log" id="checkerLog"></ol>
+          <div class="chapters" id="checkerChapters" hidden>
+            <h4>Reading order</h4>
+            <ol id="checkerChapterList"></ol>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="scope" aria-labelledby="scope-title">
+      <p class="eyebrow">What it checks / What it does not</p>
+      <h2 id="scope-title">A fast structural preflight,<br>not a certification stamp.</h2>
+      <div class="scope-grid">
+        <div>
+          <h3>Included</h3>
+          <ul>
+            <li>EPUB mimetype and container</li>
+            <li>OPF manifest and spine</li>
+            <li>Title, language, and version</li>
+            <li>Navigation document</li>
+            <li>Missing manifest resources</li>
+            <li>Readable chapter files</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not included</h3>
+          <ul>
+            <li>Official EPUBCheck conformance</li>
+            <li>DRM removal or decryption</li>
+            <li>Rendering checks on every reader</li>
+            <li>Accessibility certification</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>MIT licensed</span>
+    <a href="https://github.com/janicetheone/lingobound-epub-checker" aria-label="Source repository">Source code</a>
+    <span>Built by <a href="https://lingobound.com">LingoBound</a></span>
+  </footer>
+</body>
+</html>
